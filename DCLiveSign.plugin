@@ -5,8 +5,8 @@
 #!category=抓包
 
 [Script]
-http-request  ^https?://[^/]*htxapi\.space/api/live/ script-path=dc_live.js, requires-body=true, timeout=15, tag=dc_live_req
-http-response ^https?://[^/]*htxapi\.space/api/live/ script-path=dc_live.js, requires-body=true, timeout=15, tag=dc_live_resp
+http-request  ^https?://[^/]*htxapi\.space/api/live/ script-path=https://raw.githubusercontent.com/Photite/MyPeizhi/refs/heads/main/dc_live.js, requires-body=true, timeout=15, tag=dc_live_req
+http-response ^https?://[^/]*htxapi\.space/api/live/ script-path=https://raw.githubusercontent.com/Photite/MyPeizhi/refs/heads/main/dc_live.js requires-body=true, timeout=15, tag=dc_live_resp
 
 [MITM]
 hostname = %APPEND% *.htxapi.space, htxapi.space
