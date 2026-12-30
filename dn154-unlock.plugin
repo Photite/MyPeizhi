@@ -1,0 +1,11 @@
+#!name=dn154 全功能解锁
+#!desc=① 响应改写：VIP 等级/到期时间/长视频/短剧/直播额度/余额全部拉满，今日已用统计归零，直播 surplus_time→86399 并取消 out；② 请求拦截：/api/video/video/play-time 观看进度上报直接回成功，不上报服务端，长视频与短剧次数不再累计；③ join 拿到流地址后自动替 App 发 /api/live/room/out，服务端停止计时，额度只按进房那一瞬算。响应体为 AES-256-CBC 加密，脚本内部解密→改写→重新加密。需开启 MITM 与 HTTPS 解密。
+#!author=local
+
+[mitm]
+hostname = %APPEND% api*.htxapi.space
+
+[Script]
+http-request ^https?://api\d+\.htxapi\.space/api/video/video/play-time script-path=https://raw.githubusercontent.com/Photite/MyPeizhi/refs/heads/main/dn154-unlock.js, requires-body=false, timeout=10, tag=dn154-playtime-拦截
+http-response ^https?://api\d+\.htxapi\.space/api/live/room/join script-path=https://raw.githubusercontent.com/Photite/MyPeizhi/refs/heads/main/dn154-unlock.js, requires-body=true, timeout=20, tag=dn154-join
+http-response ^https?://api\d+\.htxapi\.space/api/member/member/index script-path=https://raw.githubusercontent.com/Photite/MyPeizhi/refs/heads/main/dn154-unlock.js, requires-body=true, timeout=20, tag=dn154-member
