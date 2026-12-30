@@ -244,6 +244,38 @@ function fixDeep(node, depth) {
       continue;
     }
 
+    // 用户等级（会员等级之外的 user_level）
+    if (k === 'user_level') {
+      if (v !== 99) { node[k] = 99; changed = true; }
+      continue;
+    }
+
+    // 升级提示：把下一级置空，App 不再提示「升级到 XX」
+    if (k === 'next_member_level') {
+      if (v !== null) { node[k] = null; changed = true; }
+      continue;
+    }
+
+    // 长视频/短剧/内容的剩余观看次数（注意是字符串型 "0"）
+    if (k === 'surplus_count' || k === 'remain_count' || k === 'free_count' ||
+        k === 'left_count' || k === 'watch_count' || k === 'times') {
+      const target = (typeof v === 'string') ? String(BIG) : BIG;
+      if (v !== target && typeof v !== 'boolean') { node[k] = target; changed = true; }
+      continue;
+    }
+
+    // 邀请/推荐次数
+    if (k === 'recommend_count' || k === 'wait_recommend_count') {
+      if (typeof v === 'number' && v < BIG) { node[k] = BIG; changed = true; }
+      continue;
+    }
+
+    // 小说/漫画完结标记（顺手拉满）
+    if (k === 'is_over') {
+      if (v !== 1) { node[k] = 1; changed = true; }
+      continue;
+    }
+
     // 今日已用统计 → 清零
     if (k === 'stats' && v && typeof v === 'object' && !Array.isArray(v)) {
       for (const q of Object.keys(v)) {
