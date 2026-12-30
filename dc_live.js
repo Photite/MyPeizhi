@@ -1,6 +1,9 @@
+// dc_live.js —— 兼作 Loon http-request 与 http-response 脚本（同一个文件，自动判断）
+// 只记录，不改请求/响应
 (function () {
   var url = ($request && $request.url) || "";
   if (!/htxapi\.space\/api\/live\//.test(url)) { $done({}); return; }
+
   if (typeof $response !== "undefined" && $response) {
     console.log("DCLIVE_RESP " + $response.status + " " + url);
     try { console.log("DCLIVE_RESPHDR " + JSON.stringify($response.headers)); } catch (e) {}
