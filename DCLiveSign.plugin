@@ -1,0 +1,12 @@
+#!name=dn154 直播接口抓签
+#!desc=记录 /api/live/* 的请求(含 nonceStr/signTime/sign/mc)与响应，仅记录不改包
+#!author=Bai
+#!version=1.0.0
+#!category=抓包
+
+[Script]
+http-request  ^https?://[^/]*htxapi\.space/api/live/ script-path=dc_live.js, requires-body=true, timeout=15, tag=dc_live_req
+http-response ^https?://[^/]*htxapi\.space/api/live/ script-path=dc_live.js, requires-body=true, timeout=15, tag=dc_live_resp
+
+[MITM]
+hostname = %APPEND% *.htxapi.space, htxapi.space
